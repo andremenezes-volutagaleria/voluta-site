@@ -568,12 +568,13 @@
   const alertaFaixa = txt => conteudo().insertAdjacentHTML("beforebegin", `<div class="aviso-crm aviso-crm--erro" role="alert">${e(txt)}</div>`);
 
   // ---------- Vendas ----------
+  const MESES_V = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
   function vendas() {
     const anos = unicos(D.vendas.itens, v => v.data.slice(0, 4)).reverse();
     tabela({
       linhas: () => D.vendas.itens, chaveInicial: "data", dirInicial: -1, totais: true, nomeCsv: "voluta-vendas", aoClicar: formVenda,
-      filtros: `<select id="fano" aria-label="Ano"><option value="">Todos os anos</option>${opts(anos)}</select><select id="fforma" aria-label="Forma de pagamento"><option value="">Todas as formas</option>${opts(unicos(D.vendas.itens, v => v.forma))}</select>`,
-      aplicar: v => (!document.getElementById("fano").value || v.data.startsWith(document.getElementById("fano").value)) && (!document.getElementById("fforma").value || v.forma === document.getElementById("fforma").value),
+      filtros: `<select id="fano" aria-label="Ano"><option value="">Todos os anos</option>${opts(anos)}</select><select id="fmes" aria-label="Mês"><option value="">Todos os meses</option>${MESES_V.map((m, i) => `<option value="${String(i + 1).padStart(2, "0")}">${m}</option>`).join("")}</select><select id="fforma" aria-label="Forma de pagamento"><option value="">Todas as formas</option>${opts(unicos(D.vendas.itens, v => v.forma))}</select>`,
+      aplicar: v => (!document.getElementById("fano").value || v.data.startsWith(document.getElementById("fano").value)) && (!document.getElementById("fmes").value || v.data.slice(5, 7) === document.getElementById("fmes").value) && (!document.getElementById("fforma").value || v.forma === document.getElementById("fforma").value),
       botoes: `<button class="bt bt--prim bt--peq" id="nova" type="button">+ Registrar venda</button>`,
       colunas: [
         { r: "Data", k: "data", v: v => v.data, h: v => dataBR(v.data), cls: "num" },
