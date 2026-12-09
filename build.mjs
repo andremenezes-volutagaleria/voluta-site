@@ -71,7 +71,7 @@ const parcelas5x = pix => { const b = pix / (1 - TAXA_5X) / 5, passo = b >= 2000
 const precoTexto = p => {
   if (p.status === "vendido") return "Vendida";
   const v = precoAberto(p);
-  return v ? `${brl(v)} no Pix` : "Valor sob consulta";
+  return v ? `${brl(parcelas5x(v).total)} em até 5x` : "Valor sob consulta";
 };
 
 // ---------- conteúdo editorial (exposições e diário) ----------
@@ -415,7 +415,7 @@ pecas.forEach((p, i) => {
     </dl>
     ${p.status === "vendido"
       ? `<p class="ficha__preco">Vendida</p><a class="botao botao--linha" href="${wa(`Olá! Vi a peça vendida "${p.titulo}" no site. Vocês têm algo parecido?`)}">Procurar peça semelhante</a>`
-      : `${precoAberto(p) ? (() => { const v = precoAberto(p), c = parcelas5x(v); return `<div class="ficha__valor"><p class="ficha__valor-pix">${brl(v)} <span>à vista no Pix</span></p><p class="ficha__valor-parc">ou ${brl(c.total)} em até 5x sem juros de ${brl(c.parcela)}</p></div>`; })() : ""}
+      : `${precoAberto(p) ? (() => { const v = precoAberto(p), c = parcelas5x(v); return `<div class="ficha__valor"><p class="ficha__valor-pix">${brl(c.total)} <span>em até 5x sem juros de ${brl(c.parcela)}</span></p><p class="ficha__valor-parc">ou ${brl(v)} à vista no Pix</p></div>`; })() : ""}
          <a class="botao" href="${wa(msg)}" data-evento="interesse">Solicitar informações</a>
          <p class="ficha__obs">${precoAberto(p) ? "Atendimento por mensagem ou e-mail." : "Valor sob consulta. Atendimento reservado por mensagem ou e-mail."}</p>
          <div class="cta-fixo"><a class="botao" href="${wa(msg)}" data-evento="interesse">Solicitar informações</a></div>`}
