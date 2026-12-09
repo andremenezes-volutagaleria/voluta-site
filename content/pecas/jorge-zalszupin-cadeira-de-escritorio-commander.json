@@ -20,5 +20,6 @@
   "categoria": "Cadeiras",
   "codigo": "VLT-131",
   "titulo": "Cadeira de escritório Commander",
-  "dimensoes": " Altura do encosto 0,90 x altura assento 0,40 x largura 0,70 x profundidade 0,5 x altura do braço 0,59 cm"
+  "dimensoes": " Altura do encosto 0,90 x altura assento 0,40 x largura 0,70 x profundidade 0,5 x altura do braço 0,59 cm",
+  "preco": 12000
 }

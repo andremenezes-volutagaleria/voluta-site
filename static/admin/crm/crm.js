@@ -77,7 +77,7 @@
   // para que o líquido recebido seja o mesmo do Pix. A parcela é arredondada para um número redondo
   // (de 50 em 50 a partir de R$ 2.000, de 10 em 10 abaixo disso), para cima ou para baixo, o que ficar mais perto.
   const TAXA_5X = 0.0732;
-  const parcelado5x = pix => { pix = n(pix); if (!pix) return null; const bruta = pix / (1 - TAXA_5X) / 5, passo = bruta >= 2000 ? 50 : 10, parcela = Math.max(passo, Math.round(bruta / passo) * passo); return { parcela, total: parcela * 5 }; };
+  const parcelado5x = pix => { pix = n(pix); if (!pix) return null; const bruta = pix / (1 - TAXA_5X) / 5, passo = bruta >= 2000 ? 50 : 10, parcela = Math.max(passo, Math.ceil(bruta / passo) * passo); return { parcela, total: parcela * 5 }; };
   // Texto para o WhatsApp: valor no cartão primeiro (vira a referência), Pix como vantagem, e fecha com uma pergunta
   const textoPreco = y => {
     const c = parcelado5x(y.preco_pix); if (!c) return "";
@@ -182,13 +182,19 @@
       feitas.add(f.arquivo);
       const ps = codigosDe(f.dados.codigo).map(peca).filter(Boolean);
       const novo = ps.length && ps.every(p => p.status === "vendido") ? "vendido" : ps.some(p => p.status !== "vendido") ? "disponivel" : null;
-      if (!novo || f.dados.status === "oculto" || f.dados.status === novo) continue;
+      // Preço do site = soma do Pix das peças da ficha que ainda estão à venda (o site só mostra até o limite)
+      const precoNovo = ps.filter(p => p.status !== "vendido").reduce((s, p) => s + n(p.preco_pix), 0) || null;
+      const mudaSt = novo && f.dados.status !== "oculto" && f.dados.status !== novo;
+      const mudaPreco = precoNovo && n(f.dados.preco) !== precoNovo;
+      if (!mudaSt && !mudaPreco) continue;
       try {
         const cam = `${SITE.pasta}/${f.arquivo}`, atual = await ler(SITE, cam);
         if (!atual) continue;
-        atual.json.status = novo;
+        if (mudaSt) atual.json.status = novo;
+        if (mudaPreco) atual.json.preco = precoNovo;
         await gravar(SITE, cam, atual.json, atual.sha, `Alteração: ${f.arquivo.replace(/\.json$/, "")} [skip netlify]`);
-        f.dados.status = novo;
+        if (mudaSt) f.dados.status = novo;
+        if (mudaPreco) f.dados.preco = precoNovo;
       } catch { avisos.push(f.dados.titulo || f.arquivo); }
     }
     if (feitas.size) window.dispatchEvent(new Event("focus"));     // atualiza a contagem do botão "Publicar site"
@@ -380,7 +386,7 @@
     const montarTabela = () => {
       const st = document.getElementById("fst")?.value || "", cat = document.getElementById("fcat")?.value || "", org = document.getElementById("forig")?.value || "", fot = [...document.querySelectorAll(".fmarca")].map(x => x.value);
       tabela({ colunas: [...base, ...custos, ...(detalhar ? detalhe : []), ...fim],
-        aoEditar: async (p, c) => { await salvar("inventario", `${c.r.toLowerCase()} de ${p.codigo}`); try { await custoNasVendas(p.codigo); } catch { alertaFaixa(`${p.codigo} salvo, mas não consegui atualizar o custo na venda dela. Recarregue a página.`); } }, linhas: pecas, filtros, totais: true, chaveInicial: "codigo", nomeCsv: "voluta-inventario",
+        aoEditar: async (p, c) => { await salvar("inventario", `${c.r.toLowerCase()} de ${p.codigo}`); if (c.r === "Preço Pix") refletirNoSite([p.codigo]).then(f => { if (f.length) alertaFaixa(`Preço salvo no CRM, mas não consegui levar para o site: ${f.join(", ")}.`); }); try { await custoNasVendas(p.codigo); } catch { alertaFaixa(`${p.codigo} salvo, mas não consegui atualizar o custo na venda dela. Recarregue a página.`); } }, linhas: pecas, filtros, totais: true, chaveInicial: "codigo", nomeCsv: "voluta-inventario",
         aplicar: p => (!document.getElementById("fst").value || p.status === document.getElementById("fst").value) && (!document.getElementById("fcat").value || p.categoria === document.getElementById("fcat").value) && (!document.getElementById("forig").value || p.origem === document.getElementById("forig").value)
           && [...document.querySelectorAll(".fmarca")].every(x => !x.value || !!p[x.dataset.k] === (x.value === "1")),
         aoClicar: formPeca, botoes: `<button class="bt bt--prim bt--peq" id="nova" type="button">+ Nova peça</button>` });
@@ -546,7 +552,7 @@
           else if (tirarFoto) delete y.foto;
           const lista = pecas(), i = lista.indexOf(p);
           if (novo) lista.push(y); else lista[i] = y;
-          const mudouStatus = novo || y.status !== x.status;
+          const mudouStatus = novo || y.status !== x.status || n(y.preco_pix) !== n(x.preco_pix);
           try { await salvar("inventario", `${novo ? "nova peça" : "alteração"} ${y.codigo}`); } catch (err) { if (novo) lista.pop(); else lista[i] = p; throw err; }
           if (fotoAntiga && fotoAntiga !== y.foto) apagarFoto(fotoAntiga);
           let nVendas = 0, erroVendas = false;
@@ -554,7 +560,7 @@
           const falhas = mudouStatus ? await refletirNoSite([y.codigo]) : [];
           dlg.close(); montar(falhas.length ? "" : `${y.codigo} salvo.${nVendas ? ` Custo atualizado na venda (${nVendas}).` : ""}`);
           if (erroVendas) alertaFaixa(`${y.codigo} salvo, mas não consegui atualizar o custo na venda dela. Recarregue a página e salve a peça de novo.`);
-          if (falhas.length) alertaFaixa(`Salvo no CRM, mas não consegui atualizar o status no site de: ${falhas.join(", ")}. Mude pelo painel do site.`);
+          if (falhas.length) alertaFaixa(`Salvo no CRM, mas não consegui atualizar o status/preço no site de: ${falhas.join(", ")}. Mude pelo painel do site.`);
         } catch (err) { erroForm(raiz, err); }
       });
       confirmarExclusao(raiz, async () => {

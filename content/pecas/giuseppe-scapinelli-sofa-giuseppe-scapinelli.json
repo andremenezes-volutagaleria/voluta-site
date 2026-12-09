@@ -4,7 +4,7 @@
   "ano": "",
   "categoria": "Sofás",
   "status": "disponivel",
-  "preco": 16000,
+  "preco": 6000,
   "preco_obs": "",
   "parcelamento": "em até 12x",
   "dimensoes": "L 220 × P 70 × A 45 cm",
@@ -26,5 +26,6 @@
   "url_antiga": "60-giuseppe-scapinelli-sofa-giuseppe-scapinelli",
   "categoria_antiga": "9",
   "data": "2026-08-21",
-  "data_compra": "2026-07-22"
+  "data_compra": "2026-07-22",
+  "preco_sob_consulta": true
 }

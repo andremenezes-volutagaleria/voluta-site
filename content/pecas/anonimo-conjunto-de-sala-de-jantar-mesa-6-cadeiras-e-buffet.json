@@ -15,5 +15,7 @@
   "status": "disponivel",
   "categoria": "Mesas de jantar",
   "codigo": "VLT-118",
-  "titulo": "Conjunto de sala de jantar — mesa, 6 cadeiras e buffet"
+  "titulo": "Conjunto de sala de jantar — mesa, 6 cadeiras e buffet",
+  "preco": 8000,
+  "preco_sob_consulta": true
 }

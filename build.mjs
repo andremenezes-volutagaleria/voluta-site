@@ -59,9 +59,19 @@ site.categorias = (site.categorias || []).map(c => typeof c === "string" ? { nom
 const fotoCategoria = Object.fromEntries(site.categorias.filter(c => c.foto).map(c => [c.nome, c.foto]));
 const categorias = site.categorias.map(c => c.nome).filter(c => fotoCategoria[c] || pecas.some(p => p.categoria === c)); // tipo sem peça nenhuma só aparece se tiver foto escolhida
 
+// Preço aberto só até o limite (site.preco_limite, R$ 20 mil por padrão); acima disso, "sob consulta".
+// O preço vem do CRM (preco_pix), gravado na ficha como "preco". Parcelado: 5x sem juros na Rede (taxa 7,32%),
+// parcela arredondada para cima, para o líquido no cartão nunca ficar abaixo do Pix.
+const TAXA_5X = 0.0732;
+const precoAberto = p => {
+  const v = Number(p.preco) || 0;
+  return p.status !== "vendido" && String(p.codigo || "").trim() && !p.preco_sob_consulta && v > 0 && v <= (Number(site.preco_limite) || 20000) ? v : 0;
+};
+const parcelas5x = pix => { const b = pix / (1 - TAXA_5X) / 5, passo = b >= 2000 ? 50 : 10, parcela = Math.ceil(b / passo) * passo; return { parcela, total: parcela * 5 }; };
 const precoTexto = p => {
-  // Preços não aparecem no site: o cliente entra em contato pelo WhatsApp
-  return p.status === "vendido" ? "Vendida" : "Valor sob consulta";
+  if (p.status === "vendido") return "Vendida";
+  const v = precoAberto(p);
+  return v ? `${brl(v)} no Pix` : "Valor sob consulta";
 };
 
 // ---------- conteúdo editorial (exposições e diário) ----------
@@ -405,8 +415,9 @@ pecas.forEach((p, i) => {
     </dl>
     ${p.status === "vendido"
       ? `<p class="ficha__preco">Vendida</p><a class="botao botao--linha" href="${wa(`Olá! Vi a peça vendida "${p.titulo}" no site. Vocês têm algo parecido?`)}">Procurar peça semelhante</a>`
-      : `<a class="botao" href="${wa(msg)}" data-evento="interesse">Solicitar informações</a>
-         <p class="ficha__obs">Valor sob consulta. Atendimento reservado por mensagem ou e-mail.</p>
+      : `${precoAberto(p) ? (() => { const v = precoAberto(p), c = parcelas5x(v); return `<div class="ficha__valor"><p class="ficha__valor-pix">${brl(v)} <span>à vista no Pix</span></p><p class="ficha__valor-parc">ou ${brl(c.total)} em até 5x sem juros de ${brl(c.parcela)}</p></div>`; })() : ""}
+         <a class="botao" href="${wa(msg)}" data-evento="interesse">Solicitar informações</a>
+         <p class="ficha__obs">${precoAberto(p) ? "Atendimento por mensagem ou e-mail." : "Valor sob consulta. Atendimento reservado por mensagem ou e-mail."}</p>
          <div class="cta-fixo"><a class="botao" href="${wa(msg)}" data-evento="interesse">Solicitar informações</a></div>`}
     ${p.descricao ? `<div class="ficha__texto">${paragrafos(p.descricao)}</div>` : ""}
     ${fichasDesigner[p.designer]?.bio ? `<p>${linkTexto(`/designers/${slugify(p.designer)}/`, "Ler sobre o designer")}</p>` : ""}

@@ -15,5 +15,7 @@
   "status": "disponivel",
   "categoria": "Poltronas",
   "titulo": "Par de poltronas",
-  "dimensoes": "72 x 85 x 92 cm"
+  "dimensoes": "72 x 85 x 92 cm",
+  "codigo": "VLT-134",
+  "preco": 15000
 }
