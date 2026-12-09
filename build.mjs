@@ -349,7 +349,7 @@ const ordenarData = l => [...l].sort((a, b) => (b.data || "").localeCompare(a.da
 
 // TESTE (não linkado no menu): página "Coleção" no modelo de grade por tipo, fotos quadradas e nome em caixa alta
 {
-  const capaTipo = t => { const l = ordenarData(t.lista); const p = l.find(x => x.destaque) || l[0]; return p ? p.imagens[0] : fotoCategoria[t.nome]; };
+  const capaTipo = t => { const cc = (site.capas_colecao || {})[t.nome]; if (cc?.foto) return cc.foto; const l = ordenarData(t.lista); const p = l.find(x => x.destaque) || l[0]; return p ? p.imagens[0] : fotoCategoria[t.nome]; };
   const blocos = tipos.filter(t => t.lista.length && capaTipo(t)).map(t => `<li class="colecao__item"><a href="/acervo/tipo/${t.slug}/">
       <div class="colecao__img"><img src="${esc(thumb(capaTipo(t), 900))}" alt="${esc(t.nome)}" loading="lazy"></div>
       <p class="colecao__nome">${esc(t.nome.replace("/", " e "))}</p></a></li>`).join("");

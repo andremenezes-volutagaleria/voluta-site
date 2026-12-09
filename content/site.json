@@ -354,5 +354,47 @@
     }
   ],
   "preco_limite": 20000,
-  "mostrar_preco": false
+  "mostrar_preco": false,
+  "capas_colecao": {
+    "Poltronas": {
+      "peca": "percial-lafer-poltrona-mp-163-earth-chair-com-banqueta",
+      "foto": "/uploads/pecas/percial-lafer-poltrona-mp-163-earth-chair-com-banqueta/2.png"
+    },
+    "Cadeiras": {
+      "peca": "jorge-zalszupin-cadeira-de-escritorio-commander",
+      "foto": "/uploads/pecas/jorge-zalszupin-cadeira-de-escritorio-commander/5.png"
+    },
+    "Sofás": {
+      "peca": "moveis-cimo-sofa-3-lugares-moveis-cimo",
+      "foto": "/uploads/pecas/moveis-cimo-sofa-3-lugares-moveis-cimo/4.png"
+    },
+    "Mesas de centro": {
+      "peca": "novo-rumo-mesa-de-centro-em-veludo-e-jacaranda",
+      "foto": "/uploads/pecas/novo-rumo-mesa-de-centro-em-veludo-e-jacaranda/10.png"
+    },
+    "Mesas laterais": {
+      "peca": "novo-rumo-par-de-mesas-laterais-em-veludo-e-jacaranda",
+      "foto": "/uploads/pecas/novo-rumo-par-de-mesas-laterais-em-veludo-e-jacaranda/16.png"
+    },
+    "Mesas de jantar": {
+      "peca": "anonimo-mesa-de-jantar-extensivel-em-jacaranda",
+      "foto": "/uploads/pecas/anonimo-mesa-de-jantar-extensivel-em-jacaranda/1.png"
+    },
+    "Bancos": {
+      "peca": "jorge-zalszupin-banco-modular",
+      "foto": "https://static-assets.artlogic.net/w_2400,h_2400,c_limit,f_auto,fl_lossy,q_auto/artlogicstorage/voluta/images/view/19230864d66ee652384b55979a2c22f3p/voluta-jorge-zalszupin-banco-modular-1959.png"
+    },
+    "Aparadores/Buffet": {
+      "peca": "carlo-hauner-atribuido-buffet-em-jacaranda-da-bahia",
+      "foto": "/uploads/pecas/carlo-hauner-atribuido-buffet-em-jacaranda-da-bahia/2.png"
+    },
+    "Escrivaninhas": {
+      "peca": "jorge-zalszupin-escrivaninha-com-dois-gaveteiros",
+      "foto": "/uploads/pecas/jorge-zalszupin-escrivaninha-com-dois-gaveteiros/3.png"
+    },
+    "Iluminação": {
+      "peca": "luminaria-em-jacaranda",
+      "foto": "/uploads/pecas/luminaria-em-jacaranda/1.png"
+    }
+  }
 }
