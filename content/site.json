@@ -357,16 +357,13 @@
   "mostrar_preco": false,
   "capas_colecao": {
     "Poltronas": {
-      "peca": "percial-lafer-poltrona-mp-163-earth-chair-com-banqueta",
-      "foto": "/uploads/pecas/percial-lafer-poltrona-mp-163-earth-chair-com-banqueta/2.png"
+      "foto": "/uploads/colecao/poltronas.jpg"
     },
     "Cadeiras": {
-      "peca": "jorge-zalszupin-cadeira-de-escritorio-commander",
-      "foto": "/uploads/pecas/jorge-zalszupin-cadeira-de-escritorio-commander/5.png"
+      "foto": "/uploads/colecao/cadeiras.jpg"
     },
     "Sofás": {
-      "peca": "moveis-cimo-sofa-3-lugares-moveis-cimo",
-      "foto": "/uploads/pecas/moveis-cimo-sofa-3-lugares-moveis-cimo/4.png"
+      "foto": "/uploads/colecao/sofas.jpg"
     },
     "Mesas de centro": {
       "peca": "novo-rumo-mesa-de-centro-em-veludo-e-jacaranda",
@@ -389,8 +386,7 @@
       "foto": "/uploads/pecas/carlo-hauner-atribuido-buffet-em-jacaranda-da-bahia/2.png"
     },
     "Escrivaninhas": {
-      "peca": "jorge-zalszupin-escrivaninha-com-dois-gaveteiros",
-      "foto": "/uploads/pecas/jorge-zalszupin-escrivaninha-com-dois-gaveteiros/3.png"
+      "foto": "/uploads/colecao/escrivaninhas.jpg"
     },
     "Iluminação": {
       "peca": "luminaria-em-jacaranda",
