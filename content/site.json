@@ -353,5 +353,6 @@
       ]
     }
   ],
-  "preco_limite": 20000
+  "preco_limite": 20000,
+  "mostrar_preco": false
 }

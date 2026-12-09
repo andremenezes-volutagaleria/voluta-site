@@ -65,7 +65,7 @@ const categorias = site.categorias.map(c => c.nome).filter(c => fotoCategoria[c]
 const TAXA_5X = 0.0732;
 const precoAberto = p => {
   const v = Number(p.preco) || 0;
-  return p.status !== "vendido" && String(p.codigo || "").trim() && !p.preco_sob_consulta && v > 0 && v <= (Number(site.preco_limite) || 20000) ? v : 0;
+  return site.mostrar_preco !== false && p.status !== "vendido" && String(p.codigo || "").trim() && !p.preco_sob_consulta && v > 0 && v <= (Number(site.preco_limite) || 20000) ? v : 0;
 };
 const parcelas5x = pix => { const b = pix / (1 - TAXA_5X) / 5, passo = b >= 2000 ? 50 : 10, parcela = Math.ceil(b / passo) * passo; return { parcela, total: parcela * 5 }; };
 const precoTexto = p => {
