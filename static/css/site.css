@@ -417,3 +417,13 @@ a.com-ico:not(.botao):hover { color: var(--vinho); }
 .links__lista .botao--linha { transition: background-color .25s, color .25s; }
 .links__lista .botao--linha:hover, .links__lista .botao--linha:active, .links__lista .botao--linha:focus-visible { background: var(--vinho); border-color: var(--vinho); color: var(--fundo); }
 .links__lista .botao--linha.com-ico:hover .ico, .links__lista .botao--linha.com-ico:active .ico { color: var(--fundo); }
+
+/* Teste: página Coleção (grade por tipo) */
+.colecao { max-width: var(--larg); margin: 0 auto; padding: clamp(40px, 5vw, 88px) var(--lateral) 96px; }
+.colecao__grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 24px; }
+.colecao__item a { display: block; color: inherit; text-decoration: none; }
+.colecao__img { aspect-ratio: 1 / 1; overflow: hidden; background: #f4f1ec; }
+.colecao__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.colecao__item a:hover .colecao__img img { transform: scale(1.03); }
+.colecao__nome { margin: 18px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 900px) { .colecao__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; } }
