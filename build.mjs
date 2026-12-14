@@ -16,7 +16,7 @@ site.designers = Object.fromEntries((site.designers || []).map(d => [d.nome, d.i
 // ---------- utilidades ----------
 const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slugify = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const brl = n => "R$ " + Number(n).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+const brl = n => "R$\u00a0" + Number(n).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
 // Fotos: o Netlify redimensiona e comprime na hora (Netlify Image CDN). Fora do Netlify (prévia local), usa o original.
 const NETLIFY = !!process.env.NETLIFY;
 const thumb = (url, w = 900) => {
@@ -415,7 +415,7 @@ pecas.forEach((p, i) => {
     </dl>
     ${p.status === "vendido"
       ? `<p class="ficha__preco">Vendida</p><a class="botao botao--linha" href="${wa(`Olá! Vi a peça vendida "${p.titulo}" no site. Vocês têm algo parecido?`)}">Procurar peça semelhante</a>`
-      : `${precoAberto(p) ? (() => { const v = precoAberto(p), c = parcelas5x(v); return `<div class="ficha__valor"><p class="ficha__valor-pix">${brl(c.total)} <span>em até 5x sem juros de ${brl(c.parcela)}</span></p><p class="ficha__valor-parc">ou ${brl(v)} à vista no Pix</p></div>`; })() : ""}
+      : `${precoAberto(p) ? (() => { const v = precoAberto(p), c = parcelas5x(v); return `<dl class="ficha__dados ficha__dados--simples ficha__valor"><dt>Investimento</dt><dd>${brl(c.total)} em até 5x sem juros de ${brl(c.parcela)}<span class="ficha__valor-parc">ou ${brl(v)} à vista no Pix</span></dd></dl>`; })() : ""}
          <a class="botao" href="${wa(msg)}" data-evento="interesse">Solicitar informações</a>
          <p class="ficha__obs">${precoAberto(p) ? "Atendimento por mensagem ou e-mail." : "Valor sob consulta. Atendimento reservado por mensagem ou e-mail."}</p>
          <div class="cta-fixo"><a class="botao" href="${wa(msg)}" data-evento="interesse">Solicitar informações</a></div>`}
