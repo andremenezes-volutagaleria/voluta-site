@@ -415,9 +415,9 @@ pecas.forEach((p, i) => {
     </dl>
     ${p.status === "vendido"
       ? `<p class="ficha__preco">Vendida</p><a class="botao botao--linha" href="${wa(`Olá! Vi a peça vendida "${p.titulo}" no site. Vocês têm algo parecido?`)}">Procurar peça semelhante</a>`
-      : `${precoAberto(p) ? (() => { const v = precoAberto(p), c = parcelas5x(v); return `<dl class="ficha__dados ficha__dados--simples ficha__valor"><dt>Investimento</dt><dd>${brl(c.total)} em até 5x sem juros de ${brl(c.parcela)}<span class="ficha__valor-parc">ou ${brl(v)} à vista no Pix</span></dd></dl>`; })() : ""}
+      : `${precoAberto(p) ? (() => { const v = precoAberto(p), c = parcelas5x(v); return `<dl class="ficha__dados ficha__dados--simples ficha__valor"><dt>Investimento</dt><dd>${brl(c.total)} em até 5x sem juros de ${brl(c.parcela)}<span class="ficha__valor-parc">ou ${brl(v)} à vista no Pix</span></dd></dl>`; })() : (site.mostrar_preco !== false ? `<dl class="ficha__dados ficha__dados--simples ficha__valor"><dt>Investimento</dt><dd>Sob consulta</dd></dl>` : "")}
          <a class="botao" href="${wa(msg)}" data-evento="interesse">Solicitar informações</a>
-         <p class="ficha__obs">${precoAberto(p) ? "Atendimento por mensagem ou e-mail." : "Valor sob consulta. Atendimento reservado por mensagem ou e-mail."}</p>
+         <p class="ficha__obs">${precoAberto(p) || site.mostrar_preco !== false ? "Atendimento por mensagem ou e-mail." : "Valor sob consulta. Atendimento reservado por mensagem ou e-mail."}</p>
          <div class="cta-fixo"><a class="botao" href="${wa(msg)}" data-evento="interesse">Solicitar informações</a></div>`}
     ${p.descricao ? `<div class="ficha__texto">${paragrafos(p.descricao)}</div>` : ""}
     ${fichasDesigner[p.designer]?.bio ? `<p>${linkTexto(`/designers/${slugify(p.designer)}/`, "Ler sobre o designer")}</p>` : ""}
