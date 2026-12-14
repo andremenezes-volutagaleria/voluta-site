@@ -353,6 +353,6 @@
       ]
     }
   ],
-  "preco_limite": 20000,
-  "mostrar_preco": false
+  "preco_limite": 30000,
+  "mostrar_preco": true
 }
