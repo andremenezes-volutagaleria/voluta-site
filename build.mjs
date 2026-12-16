@@ -383,7 +383,7 @@ const linha = (rot, val) => val ? `<dt>${rot}</dt><dd>${esc(val)}</dd>` : "";
 pecas.forEach((p, i) => {
   const url = `/acervo/${p.slug}/`;
   const nome = nomeDesigner(p.designer);
-  const msg = `Olá! Gostaria de mais informações sobre a peça "${p.titulo}" (${nome})${p.codigo ? `, código ${p.codigo}` : ""}. ${site.url}${url}`;
+  const msg = `Olá! Tenho interesse na peça "${p.titulo}" (${nome})${p.codigo ? `, código ${p.codigo}` : ""}. ${site.url}${url}`;
   const mesmos = pecas.filter(o => o !== p && o.designer === p.designer && o.status !== "vendido").slice(0, 3);
   const outros = mesmos.length ? mesmos : pecas.filter(o => o !== p && o.categoria === p.categoria && o.status !== "vendido").slice(0, 3);
   const ant = pecas[(i - 1 + pecas.length) % pecas.length], prox = pecas[(i + 1) % pecas.length];
@@ -416,9 +416,9 @@ pecas.forEach((p, i) => {
     ${p.status === "vendido"
       ? `<p class="ficha__preco">Vendida</p><a class="botao botao--linha" href="${wa(`Olá! Vi a peça vendida "${p.titulo}" no site. Vocês têm algo parecido?`)}">Procurar peça semelhante</a>`
       : `${precoAberto(p) ? (() => { const v = precoAberto(p), c = parcelas5x(v); return `<dl class="ficha__dados ficha__dados--simples ficha__valor"><dt>Investimento</dt><dd>${brl(c.total)} em até 5x sem juros de ${brl(c.parcela)}<span class="ficha__valor-parc">ou ${brl(v)} à vista no Pix</span></dd></dl>`; })() : (site.mostrar_preco !== false ? `<dl class="ficha__dados ficha__dados--simples ficha__valor"><dt>Investimento</dt><dd>Sob consulta</dd></dl>` : "")}
-         <a class="botao" href="${wa(msg)}" data-evento="interesse">Solicitar informações</a>
+         <a class="botao" href="${wa(msg)}" data-evento="interesse">Tenho interesse</a>
          <p class="ficha__obs">${precoAberto(p) || site.mostrar_preco !== false ? "Atendimento por mensagem ou e-mail." : "Valor sob consulta. Atendimento reservado por mensagem ou e-mail."}</p>
-         <div class="cta-fixo"><a class="botao" href="${wa(msg)}" data-evento="interesse">Solicitar informações</a></div>`}
+         <div class="cta-fixo"><a class="botao" href="${wa(msg)}" data-evento="interesse">Tenho interesse</a></div>`}
     ${p.descricao ? `<div class="ficha__texto">${paragrafos(p.descricao)}</div>` : ""}
     ${fichasDesigner[p.designer]?.bio ? `<p>${linkTexto(`/designers/${slugify(p.designer)}/`, "Ler sobre o designer")}</p>` : ""}
     ${expo ? `<p class="ficha__expo">Esta peça integra a exposição <a href="/exposicoes/${expo.slug}/">${esc(expo.titulo)}</a>.</p>` : ""}
